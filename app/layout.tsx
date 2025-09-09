@@ -4,8 +4,8 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { Header } from "@/components/layout/header"
 
 export const metadata: Metadata = {
-  title: "مشفر أبو سيف",
-  description: "تشفير النصوص باستخدام الايموجي",
+  title: "شفريشن | Shiffration",
+  description: "تشفير وفك تشفير النصوص باستخدام الايموجي",
 }
 
 export default function RootLayout({

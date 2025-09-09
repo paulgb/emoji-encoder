@@ -7,7 +7,7 @@ export default function EncoderDecoder() {
     <div className="container max-w-xl py-8">
       <Card className="card-hover-effect">
         <CardHeader>
-          <CardTitle className="text-2xl font-bold text-center">مشفر النصوص</CardTitle>
+          <CardTitle className="text-2xl font-bold text-center">شفريشن</CardTitle>
         </CardHeader>
         <Suspense fallback={<CardContent>Loading...</CardContent>}>
           <Base64EncoderDecoderContent />

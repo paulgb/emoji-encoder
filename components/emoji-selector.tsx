@@ -21,7 +21,7 @@ export function EmojiSelector({ onEmojiSelect, disabled, selectedEmoji, emojiLis
             variant="ghost"
             className={`w-10 h-10 p-0 text-2xl transition-all duration-200 ease-in-out disabled:opacity-50 ${
               emoji === selectedEmoji
-                ? "transform scale-125 ring-2 ring-primary ring-offset-background ring-offset-2 rounded-lg"
+                ? "animate-pulse-glow rounded-lg"
                 : "scale-100"
             }`}
             onClick={() => onEmojiSelect(emoji)}

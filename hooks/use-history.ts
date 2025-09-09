@@ -46,5 +46,14 @@ export function useHistory() {
     localStorage.removeItem(HISTORY_STORAGE_KEY);
   }
 
-  return { history, addHistoryItem, deleteHistoryItem, clearHistory };
+  const replaceHistory = (newHistory: HistoryItem[]) => {
+    if (Array.isArray(newHistory)) {
+      setHistory(newHistory);
+      localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(newHistory));
+    } else {
+      console.error("Invalid history format provided for import.");
+    }
+  };
+
+  return { history, addHistoryItem, deleteHistoryItem, clearHistory, replaceHistory };
 }
