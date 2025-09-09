@@ -2,7 +2,9 @@
 
 import { useEffect, useState, useRef } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { Copy, Share, ClipboardPaste, Trash2 } from "lucide-react"
+import { Copy, Share, ClipboardPaste, Trash2, QrCode, Camera } from "lucide-react"
+import QRCode from "react-qr-code"
+import { QrScanner } from "@/components/qr-scanner"
 import { Textarea } from "@/components/ui/textarea"
 import { CardContent } from "@/components/ui/card"
 import { Switch } from "@/components/ui/switch"
@@ -44,6 +46,8 @@ export function Base64EncoderDecoderContent() {
   const [copyButtonText, setCopyButtonText] = useState("Copy")
   const [showShare, setShowShare] = useState(false)
   const [isPasswordDialogOpen, setIsPasswordDialogOpen] = useState(false)
+  const [isQrDialogOpen, setIsQrDialogOpen] = useState(false)
+  const [isScannerOpen, setIsScannerOpen] = useState(false)
 
   const updateMode = (newMode: string) => {
     const params = new URLSearchParams(searchParams)
@@ -162,6 +166,9 @@ export function Base64EncoderDecoderContent() {
           className="min-h-[100px] pl-14"
         />
         <div className="absolute top-2 left-2 flex flex-col space-y-1">
+          <Button variant="ghost" size="icon" onClick={() => setIsScannerOpen(true)} title="Scan QR Code">
+            <Camera className="h-5 w-5" />
+          </Button>
           <Button variant="ghost" size="icon" onClick={handlePaste} title="Paste">
             <ClipboardPaste className="h-5 w-5" />
           </Button>
@@ -190,6 +197,9 @@ export function Base64EncoderDecoderContent() {
           className="min-h-[100px] pl-14"
         />
         <div className="absolute top-2 left-2 flex flex-col space-y-1">
+          <Button variant="ghost" size="icon" onClick={() => setIsQrDialogOpen(true)} disabled={!outputText} title="Generate QR Code">
+            <QrCode className="h-5 w-5" />
+          </Button>
           {showShare && (
             <Button variant="ghost" size="icon" onClick={handleShare} disabled={!outputText} title="Share">
               <Share className="h-5 w-5" />
@@ -201,6 +211,19 @@ export function Base64EncoderDecoderContent() {
         </div>
       </div>
       {errorText && <div className="text-red-500 text-center">{errorText}</div>}
+      <AlertDialog open={isQrDialogOpen} onOpenChange={setIsQrDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>QR Code</AlertDialogTitle>
+          </AlertDialogHeader>
+          <div className="p-4 bg-white rounded-lg flex items-center justify-center">
+            {outputText && <QRCode value={outputText} size={256} />}
+          </div>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Close</AlertDialogCancel>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <AlertDialog open={isPasswordDialogOpen} onOpenChange={setIsPasswordDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -218,6 +241,28 @@ export function Base64EncoderDecoderContent() {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction onClick={handlePasswordSubmit}>Decode</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <AlertDialog open={isScannerOpen} onOpenChange={setIsScannerOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Scan QR Code</AlertDialogTitle>
+          </AlertDialogHeader>
+          {isScannerOpen && (
+            <QrScanner
+              onScanSuccess={(text) => {
+                setInputText(text);
+                setIsScannerOpen(false);
+                toast({ title: "QR Code Scanned!", description: "Content has been placed in the input box." });
+              }}
+              onScanError={(error) => {
+                console.error("QR Scan Error: ", error);
+              }}
+            />
+          )}
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
