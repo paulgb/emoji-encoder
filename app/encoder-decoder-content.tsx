@@ -156,9 +156,9 @@ export function Base64EncoderDecoderContent() {
           placeholder={isEncoding ? "أكتب النص الذي تريد تشفيرة" : "الصق الرمز المشفر"}
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          className="min-h-[100px] pr-24"
+          className="min-h-[100px] pl-24"
         />
-        <div className="absolute top-2 right-2 flex space-x-1">
+        <div className="absolute top-2 left-2 flex space-x-1">
           <Button
             variant="ghost"
             size="icon"
@@ -236,9 +236,9 @@ export function Base64EncoderDecoderContent() {
           placeholder={`${isEncoding ? "نتيجة" : "نتيجة"} التشفير`}
           value={outputText}
           readOnly
-          className="min-h-[100px] pr-24"
+          className="min-h-[100px] pl-24"
         />
-        <div className="absolute top-2 right-2 flex space-x-1">
+        <div className="absolute top-2 left-2 flex space-x-1">
           {showShare && (
             <Button
               variant="ghost"
