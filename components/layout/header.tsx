@@ -6,6 +6,12 @@ import { useTheme } from "next-themes"
 import { Menu, Moon, Sun, RefreshCw } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import Image from "next/image"
 
@@ -65,9 +71,27 @@ export function Header() {
                   <Link href="/" className="flex items-center space-x-2 rounded-md p-2 hover:bg-muted">
                     <span>التشفير</span>
                   </Link>
-                  <Link href="/settings" className="flex items-center space-x-2 rounded-md p-2 hover:bg-muted">
-                    <span>الإعدادات</span>
-                  </Link>
+                    <Accordion type="single" collapsible className="w-full">
+                      <AccordionItem value="settings">
+                        <AccordionTrigger className="p-2 hover:bg-muted rounded-md">الإعدادات</AccordionTrigger>
+                        <AccordionContent className="pr-4">
+                          <nav className="grid gap-2">
+                            <Link href="/themes" className="block rounded-md p-2 hover:bg-muted">
+                              الثيمات
+                            </Link>
+                            <Link href="/history" className="block rounded-md p-2 hover:bg-muted">
+                              سجل التشفير
+                            </Link>
+                            <Link href="/manage" className="block rounded-md p-2 hover:bg-muted">
+                              إدارة الرموز
+                            </Link>
+                            <Link href="/security" className="block rounded-md p-2 hover:bg-muted">
+                              الأمان
+                            </Link>
+                          </nav>
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
                 </nav>
               </div>
             </SheetContent>

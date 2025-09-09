@@ -5,7 +5,7 @@ import { Base64EncoderDecoderContent } from "./encoder-decoder-content"
 export default function EncoderDecoder() {
   return (
     <div className="container max-w-md py-8">
-      <Card>
+      <Card className="card-hover-effect">
         <CardHeader>
           <CardTitle className="text-2xl font-bold text-center">مشفر النصوص</CardTitle>
         </CardHeader>

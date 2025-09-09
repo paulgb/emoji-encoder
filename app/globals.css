@@ -1,14 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Tajawal', sans-serif;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .card-hover-effect {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  .card-hover-effect:hover {
+    @apply shadow-xl transform -translate-y-1;
   }
 }
 
@@ -95,24 +104,60 @@ body {
 
 /* Rose Theme */
 .theme-rose {
+  --background: 350 100% 98%;
+  --foreground: 346.8 77.2% 49.8%;
+  --card: 350 100% 96%;
+  --card-foreground: 346.8 77.2% 49.8%;
   --primary: 346.8 77.2% 49.8%;
   --primary-foreground: 355.7 100% 97.3%;
   --accent: 346.8 77.2% 49.8%;
   --accent-foreground: 355.7 100% 97.3%;
+  --border: 350 100% 90%;
+  --radius: 0.8rem;
 }
 
 /* Blue Theme */
 .theme-blue {
+  --background: 210 100% 98%;
+  --foreground: 221.2 83.2% 53.3%;
+  --card: 210 100% 96%;
+  --card-foreground: 221.2 83.2% 53.3%;
   --primary: 221.2 83.2% 53.3%;
   --primary-foreground: 210 40% 98%;
   --accent: 221.2 83.2% 53.3%;
   --accent-foreground: 210 40% 98%;
+  --border: 210 100% 90%;
+  --radius: 0.3rem;
 }
 
 /* Green Theme */
 .theme-green {
+  --background: 140 80% 98%;
+  --foreground: 142.1 76.2% 36.3%;
+  --card: 140 80% 96%;
+  --card-foreground: 142.1 76.2% 36.3%;
   --primary: 142.1 76.2% 36.3%;
   --primary-foreground: 144.9 80.4% 97.3%;
   --accent: 142.1 76.2% 36.3%;
   --accent-foreground: 144.9 80.4% 97.3%;
+  --border: 140 80% 90%;
+  --radius: 1rem;
+}
+
+/* Matrix Theme */
+.theme-matrix {
+  --background: 240 10% 3.9%;
+  --foreground: 130 100% 80%;
+  --card: 240 10% 8%;
+  --card-foreground: 130 100% 80%;
+  --primary: 130 100% 50%;
+  --primary-foreground: 240 10% 3.9%;
+  --accent: 130 100% 50%;
+  --accent-foreground: 240 10% 3.9%;
+  --border: 130 100% 30%;
+  --radius: 0.1rem;
+}
+
+html.theme-matrix {
+  font-family: 'Courier New', Courier, monospace;
 }
