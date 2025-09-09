@@ -158,9 +158,10 @@ export function Base64EncoderDecoderContent() {
       }
 
       const canvas = document.createElement('canvas');
+      const padding = 20;
       const { width, height } = svgElement.getBBox();
-      canvas.width = width;
-      canvas.height = height;
+      canvas.width = width + padding * 2;
+      canvas.height = height + padding * 2;
       const ctx = canvas.getContext('2d');
       if (!ctx) {
         resolve(null);
@@ -170,7 +171,9 @@ export function Base64EncoderDecoderContent() {
       const xml = new XMLSerializer().serializeToString(svgElement);
       const img = new Image();
       img.onload = () => {
-        ctx.drawImage(img, 0, 0);
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, padding, padding);
         canvas.toBlob((blob) => {
           resolve(blob);
         }, 'image/png');
@@ -228,9 +231,9 @@ export function Base64EncoderDecoderContent() {
           placeholder={isEncoding ? "أكتب النص الذي تريد تشفيرة" : "الصق الرمز المشفر"}
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          className="min-h-[100px] pl-14"
+          className="min-h-[100px] pl-12"
         />
-        <div className="absolute top-2 left-2 flex flex-col space-y-0.5">
+        <div className="absolute top-2 left-2 flex flex-col">
           <Button variant="ghost" size="icon" onClick={() => setIsScannerOpen(true)} title="Scan QR Code">
             <Camera className="h-5 w-5" />
           </Button>
@@ -259,9 +262,9 @@ export function Base64EncoderDecoderContent() {
           placeholder={`${isEncoding ? "نتيجة" : "نتيجة"} التشفير`}
           value={outputText}
           readOnly
-          className="min-h-[100px] pl-14"
+          className="min-h-[100px] pl-12"
         />
-        <div className="absolute top-2 left-2 flex flex-col space-y-0.5">
+        <div className="absolute top-2 left-2 flex flex-col">
           <Button variant="ghost" size="icon" onClick={() => setIsQrDialogOpen(true)} disabled={!outputText} title="Generate QR Code">
             <QrCode className="h-5 w-5" />
           </Button>

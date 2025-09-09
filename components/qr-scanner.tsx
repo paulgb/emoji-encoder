@@ -28,7 +28,8 @@ export function QrScanner({ onScanSuccess, onScanError }: QrScannerProps) {
     };
 
     const handleError: QrcodeErrorCallback = (errorMessage) => {
-      if (onScanError) {
+      const isNotFound = errorMessage.includes("No MultiFormat Readers");
+      if (!isNotFound && onScanError) {
         onScanError(errorMessage);
       }
     };
