@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { Copy, Share, ClipboardPaste, Trash2, QrCode, Camera } from "lucide-react"
+import { Copy, Share, ClipboardPaste, Trash2, QrCode, Camera, Download, Share2 } from "lucide-react"
 import QRCode from "react-qr-code"
 import { QrScanner } from "@/components/qr-scanner"
 import { Textarea } from "@/components/ui/textarea"
@@ -148,6 +148,71 @@ export function Base64EncoderDecoderContent() {
     )
   }
 
+  const getQrCodeAsPng = (): Promise<Blob | null> => {
+    return new Promise((resolve) => {
+      const svgContainer = document.getElementById('qr-code-container');
+      const svgElement = svgContainer?.querySelector('svg');
+      if (!svgElement) {
+        resolve(null);
+        return;
+      }
+
+      const canvas = document.createElement('canvas');
+      const { width, height } = svgElement.getBBox();
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        resolve(null);
+        return;
+      }
+
+      const xml = new XMLSerializer().serializeToString(svgElement);
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0);
+        canvas.toBlob((blob) => {
+          resolve(blob);
+        }, 'image/png');
+      };
+      img.src = 'data:image/svg+xml;base64,' + window.btoa(xml);
+    });
+  }
+
+  const handleSaveQrCode = async () => {
+    const blob = await getQrCodeAsPng();
+    if (!blob) {
+      toast({ title: "Error generating QR code image.", variant: "destructive" });
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'shiffration-qr-code.png';
+    link.click();
+    URL.revokeObjectURL(url);
+    toast({ title: "QR Code saved!" });
+  }
+
+  const handleShareQrCode = async () => {
+    const blob = await getQrCodeAsPng();
+    if (!blob) {
+      toast({ title: "Error generating QR code image.", variant: "destructive" });
+      return;
+    }
+    try {
+      const file = new File([blob], "shiffration-qr-code.png", { type: "image/png" });
+      await navigator.share({
+        title: "Shiffration QR Code",
+        text: "Check out this encrypted message!",
+        files: [file],
+      });
+    } catch (error) {
+      console.error("Share failed:", error);
+      toast({ title: "Share failed.", description: "Could not share the QR code.", variant: "destructive" });
+    }
+  }
+
   const isEncoding = mode === "encode"
 
   return (
@@ -165,7 +230,7 @@ export function Base64EncoderDecoderContent() {
           onChange={(e) => setInputText(e.target.value)}
           className="min-h-[100px] pl-14"
         />
-        <div className="absolute top-2 left-2 flex flex-col space-y-1">
+        <div className="absolute top-2 left-2 flex flex-col space-y-0.5">
           <Button variant="ghost" size="icon" onClick={() => setIsScannerOpen(true)} title="Scan QR Code">
             <Camera className="h-5 w-5" />
           </Button>
@@ -196,7 +261,7 @@ export function Base64EncoderDecoderContent() {
           readOnly
           className="min-h-[100px] pl-14"
         />
-        <div className="absolute top-2 left-2 flex flex-col space-y-1">
+        <div className="absolute top-2 left-2 flex flex-col space-y-0.5">
           <Button variant="ghost" size="icon" onClick={() => setIsQrDialogOpen(true)} disabled={!outputText} title="Generate QR Code">
             <QrCode className="h-5 w-5" />
           </Button>
@@ -216,10 +281,18 @@ export function Base64EncoderDecoderContent() {
           <AlertDialogHeader>
             <AlertDialogTitle>QR Code</AlertDialogTitle>
           </AlertDialogHeader>
-          <div className="p-4 bg-white rounded-lg flex items-center justify-center">
+          <div id="qr-code-container" className="p-4 bg-white rounded-lg flex items-center justify-center">
             {outputText && <QRCode value={outputText} size={256} />}
           </div>
           <AlertDialogFooter>
+            <Button variant="outline" onClick={handleShareQrCode} disabled={!navigator.share}>
+              <Share2 className="mr-2 h-4 w-4" />
+              Share
+            </Button>
+            <Button onClick={handleSaveQrCode}>
+              <Download className="mr-2 h-4 w-4" />
+              Save
+            </Button>
             <AlertDialogCancel>Close</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
