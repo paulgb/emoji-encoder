@@ -92,3 +92,27 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+/* Rose Theme */
+.theme-rose {
+  --primary: 346.8 77.2% 49.8%;
+  --primary-foreground: 355.7 100% 97.3%;
+  --accent: 346.8 77.2% 49.8%;
+  --accent-foreground: 355.7 100% 97.3%;
+}
+
+/* Blue Theme */
+.theme-blue {
+  --primary: 221.2 83.2% 53.3%;
+  --primary-foreground: 210 40% 98%;
+  --accent: 221.2 83.2% 53.3%;
+  --accent-foreground: 210 40% 98%;
+}
+
+/* Green Theme */
+.theme-green {
+  --primary: 142.1 76.2% 36.3%;
+  --primary-foreground: 144.9 80.4% 97.3%;
+  --accent: 142.1 76.2% 36.3%;
+  --accent-foreground: 144.9 80.4% 97.3%;
+}

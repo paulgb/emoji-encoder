@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { Copy, Share } from "lucide-react"
+import { Copy, Share, ClipboardPaste, Trash2, Save } from "lucide-react"
 import { Textarea } from "@/components/ui/textarea"
 import { CardContent } from "@/components/ui/card"
 import { Switch } from "@/components/ui/switch"
@@ -11,15 +11,24 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { decode, encode } from "./encoding"
 import { EmojiSelector } from "@/components/emoji-selector"
-import { ALPHABET_LIST, EMOJI_LIST } from "./emoji"
+import { useEmojiList } from "@/hooks/use-emoji-list"
+import { useHistory } from "@/hooks/use-history"
+import { useToast } from "@/hooks/use-toast"
+import { useSecurity } from "@/hooks/use-security"
+import { Input } from "@/components/ui/input"
 
 export function Base64EncoderDecoderContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
+  const { addHistoryItem } = useHistory()
+  const { toast } = useToast()
+  const { emojis, alphabet } = useEmojiList()
+  const { settings: securitySettings } = useSecurity()
 
   // Read mode from URL parameters, other state stored locally
   const mode = searchParams.get("mode") || "encode"
   const [inputText, setInputText] = useState("")
+  const [passwordInput, setPasswordInput] = useState("")
   const [selectedEmoji, setSelectedEmoji] = useState("😀")
   const [outputText, setOutputText] = useState("")
   const [errorText, setErrorText] = useState("")
@@ -37,25 +46,39 @@ export function Base64EncoderDecoderContent() {
   useEffect(() => {
     try {
       const isEncoding = mode === "encode"
-      const output = isEncoding ? encode(selectedEmoji, inputText) : decode(inputText)
+      const password = securitySettings.isPasswordEnabled ? passwordInput : undefined
+
+      if (securitySettings.isPasswordEnabled && !password) {
+        setOutputText("")
+        setErrorText("كلمة المرور مطلوبة.")
+        return
+      }
+
+      const output = isEncoding ? encode(selectedEmoji, inputText, password) : decode(inputText, password)
       setOutputText(output)
       setErrorText("")
     } catch (e) {
       setOutputText("")
       setErrorText(`Error ${mode === "encode" ? "encoding" : "decoding"}: Invalid input`)
     }
-  }, [mode, selectedEmoji, inputText])
+  }, [mode, selectedEmoji, inputText, passwordInput, securitySettings])
 
   const handleModeToggle = (checked: boolean) => {
     updateMode(checked ? "encode" : "decode")
     setInputText("") // Clear input text when mode changes
   }
 
-  // Handle initial URL state
+  // Handle initial URL state and history "use" action
   useEffect(() => {
     if (!searchParams.has("mode")) {
       updateMode("encode")
     }
+
+    const textFromHistory = searchParams.get("text")
+    if (textFromHistory) {
+      setInputText(textFromHistory)
+    }
+
     if (navigator.share) {
       setShowShare(true)
     }
@@ -87,6 +110,35 @@ export function Base64EncoderDecoderContent() {
     )
   }
 
+  const handleSaveToHistory = () => {
+    if (inputText && outputText) {
+      addHistoryItem({
+        text: inputText,
+        mode: mode,
+        result: outputText,
+      })
+      toast({
+        title: "تم الحفظ!",
+        description: "تم حفظ الإدخال في سجل التشفير.",
+      })
+    }
+  }
+
+  const handleClear = () => {
+    setInputText("")
+  }
+
+  const handlePaste = () => {
+    navigator.clipboard.readText().then(
+      (text) => {
+        setInputText(text)
+      },
+      (err) => {
+        console.error("Failed to read clipboard contents: ", err)
+      },
+    )
+  }
+
   const isEncoding = mode === "encode"
 
   return (
@@ -99,12 +151,58 @@ export function Base64EncoderDecoderContent() {
         <Label htmlFor="mode-toggle">تشفير النص</Label>
       </div>
 
-      <Textarea
-        placeholder={isEncoding ? "أكتب النص الذي تريد تشفيرة" : "الصق الرمز المشفر"}
-        value={inputText}
-        onChange={(e) => setInputText(e.target.value)}
-        className="min-h-[100px]"
-      />
+      <div className="relative">
+        <Textarea
+          placeholder={isEncoding ? "أكتب النص الذي تريد تشفيرة" : "الصق الرمز المشفر"}
+          value={inputText}
+          onChange={(e) => setInputText(e.target.value)}
+          className="min-h-[100px] pr-24"
+        />
+        <div className="absolute top-2 right-2 flex space-x-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-gray-500 hover:text-gray-700"
+            onClick={handleSaveToHistory}
+            disabled={!outputText}
+            title="Save to history"
+          >
+            <Save className="h-5 w-5" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-gray-500 hover:text-gray-700"
+            onClick={handlePaste}
+            title="Paste"
+          >
+            <ClipboardPaste className="h-5 w-5" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-gray-500 hover:text-gray-700"
+            onClick={handleClear}
+            disabled={!inputText}
+            title="Clear"
+          >
+            <Trash2 className="h-5 w-5" />
+          </Button>
+        </div>
+      </div>
+
+      {securitySettings.isPasswordEnabled && (
+        <div className="space-y-2">
+          <Label htmlFor="password-input-main">كلمة المرور</Label>
+          <Input
+            id="password-input-main"
+            type="password"
+            value={passwordInput}
+            onChange={(e) => setPasswordInput(e.target.value)}
+            placeholder="أدخل كلمة المرور للتشفير/فك التشفير"
+          />
+        </div>
+      )}
 
       <Tabs defaultValue="emoji" className="w-full">
         <TabsList className="grid w-full grid-cols-2">
@@ -119,7 +217,7 @@ export function Base64EncoderDecoderContent() {
           <EmojiSelector
             onEmojiSelect={setSelectedEmoji}
             selectedEmoji={selectedEmoji}
-            emojiList={EMOJI_LIST}
+            emojiList={emojis.list}
             disabled={!isEncoding}
           />
         </TabsContent>
@@ -127,7 +225,7 @@ export function Base64EncoderDecoderContent() {
           <EmojiSelector
             onEmojiSelect={setSelectedEmoji}
             selectedEmoji={selectedEmoji}
-            emojiList={ALPHABET_LIST}
+            emojiList={alphabet.list}
             disabled={!isEncoding}
           />
         </TabsContent>
