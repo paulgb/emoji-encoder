@@ -97,11 +97,16 @@ const config: Config = {
             boxShadow: '0 0 10px 5px hsl(var(--primary) / 0)',
           },
         },
+        'scale-up-subtle': {
+          'from': { transform: 'scale(1)' },
+          'to': { transform: 'scale(1.25)', boxShadow: '0 0 8px hsl(var(--primary) / 0.5)' },
+        }
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
 			'accordion-up': 'accordion-up 0.2s ease-out',
-        'pulse-glow': 'pulse-glow 2s infinite ease-in-out'
+        'pulse-glow': 'pulse-glow 2s infinite ease-in-out',
+        'scale-up-subtle': 'scale-up-subtle 0.2s ease-out forwards',
   		}
   	}
   },

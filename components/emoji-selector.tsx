@@ -19,10 +19,10 @@ export function EmojiSelector({ onEmojiSelect, disabled, selectedEmoji, emojiLis
           <Button
             key={emoji}
             variant="ghost"
-            className={`w-10 h-10 p-0 text-2xl transition-all duration-200 ease-in-out disabled:opacity-50 ${
+            className={`w-10 h-10 p-0 text-2xl disabled:opacity-50 transition-transform duration-200 ${
               emoji === selectedEmoji
-                ? "animate-pulse-glow rounded-lg"
-                : "scale-100"
+                ? "animate-scale-up-subtle rounded-lg"
+                : "scale-100 hover:scale-110"
             }`}
             onClick={() => onEmojiSelect(emoji)}
             disabled={disabled}

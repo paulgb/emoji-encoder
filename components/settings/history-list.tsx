@@ -9,6 +9,18 @@ import { useToast } from "@/hooks/use-toast"
 import { useEffect, useState, useRef } from "react"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
+function isValidHistoryItem(item: any): item is HistoryItem {
+  return (
+    typeof item === 'object' &&
+    item !== null &&
+    typeof item.id === 'string' &&
+    typeof item.text === 'string' &&
+    typeof item.date === 'string' &&
+    (item.mode === 'encode' || item.mode === 'decode') &&
+    typeof item.result === 'string'
+  );
+}
+
 export function HistoryList() {
   const router = useRouter()
   const { history, deleteHistoryItem, clearHistory, replaceHistory } = useHistory()
@@ -71,12 +83,20 @@ export function HistoryList() {
         const content = e.target?.result;
         if (typeof content !== 'string') throw new Error("File content is not a string.");
         const newHistory = JSON.parse(content);
-        // Add more validation here if needed
-        if (!Array.isArray(newHistory)) throw new Error("Invalid file format.");
+
+        if (!Array.isArray(newHistory) || !newHistory.every(isValidHistoryItem)) {
+          throw new Error("Invalid file format or content.");
+        }
+
         replaceHistory(newHistory);
         toast({ title: "History imported successfully!" });
       } catch (error) {
         toast({ title: "Failed to import history.", description: String(error), variant: "destructive" });
+      } finally {
+        // Reset file input to allow importing the same file again
+        if (event.target) {
+          event.target.value = "";
+        }
       }
     };
     reader.readAsText(file);

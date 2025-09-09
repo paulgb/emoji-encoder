@@ -57,13 +57,9 @@ export function decode(text: string, password?: string): string {
     for (const char of chars) {
         const byte = fromVariationSelector(char.codePointAt(0)!)
 
-        if (byte === null && decodedBytes.length > 0) {
-            break
-        } else if (byte === null) {
-            continue
+        if (byte !== null) {
+          decodedBytes.push(byte)
         }
-
-        decodedBytes.push(byte)
     }
 
     let decodedArray = new Uint8Array(decodedBytes)
