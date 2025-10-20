@@ -182,6 +182,31 @@ Open the `android-app` directory in Android Studio for:
 - Debugging tools
 - Emulator integration
 
+## 🔄 CI/CD Pipeline
+
+The project includes automated CI/CD pipelines for building the Android app:
+
+### Android CI Workflow
+- **Triggers**: On push or pull request to `main` or `develop` branches when Android code changes
+- **Tasks**:
+  - Runs Android Lint checks
+  - Executes unit tests
+  - Builds debug and release APKs
+  - Uploads build artifacts (APKs, lint reports, test results)
+
+### Release Workflow
+- **Triggers**: On version tags (e.g., `v1.0.0`) or manual workflow dispatch
+- **Tasks**:
+  - Builds web application
+  - Builds Android APK
+  - Creates GitHub release with both artifacts
+
+All workflows use:
+- JDK 17 (Temurin distribution)
+- Android Gradle Plugin 8.2.0
+- Gradle 8.2
+- Kotlin 1.9.20
+
 ## 📄 License
 
 See the LICENSE file for details.
