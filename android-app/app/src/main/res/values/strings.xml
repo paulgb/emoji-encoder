@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Emoji Encoder</string>
+    <string name="title">Hide a message in an emoji</string>
+    <string name="description">This tool allows you to encode a hidden message into an emoji or alphabet letter. You can copy and paste text with a hidden message in it to decode the message.</string>
+    <string name="decode_label">Decode</string>
+    <string name="encode_label">Encode</string>
+    <string name="input_hint_encode">Enter text to encode</string>
+    <string name="input_hint_decode">Paste an emoji to decode</string>
+    <string name="output_hint_encode">Encoded output</string>
+    <string name="output_hint_decode">Decoded output</string>
+    <string name="pick_emoji">Pick an emoji</string>
+    <string name="pick_alphabet">Or pick a standard alphabet letter</string>
+    <string name="github_link">Source on GitHub</string>
+    <string name="error_encoding">Error encoding: Invalid input</string>
+    <string name="error_decoding">Error decoding: Invalid input</string>
+</resources>
