@@ -14,4 +14,11 @@
     <string name="github_link">Source on GitHub</string>
     <string name="error_encoding">Error encoding: Invalid input</string>
     <string name="error_decoding">Error decoding: Invalid input</string>
+    <string name="copy_button">Copy</string>
+    <string name="paste_button">Paste</string>
+    <string name="copied_to_clipboard">Copied to clipboard!</string>
+    <string name="pasted_from_clipboard">Pasted from clipboard!</string>
+    <string name="clipboard_empty">Clipboard is empty</string>
+    <string name="input_label">Input</string>
+    <string name="output_label">Output</string>
 </resources>

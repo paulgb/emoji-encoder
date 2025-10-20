@@ -1,5 +1,8 @@
 package com.emojiencoder
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -21,6 +24,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var errorText: TextView
     private lateinit var emojiSelectorLabel: TextView
     private lateinit var alphabetSelectorLabel: TextView
+    private lateinit var copyButton: Button
+    private lateinit var pasteButton: Button
 
     private var selectedEmoji = "😀"
     private var isEncoding = true
@@ -38,10 +43,13 @@ class MainActivity : AppCompatActivity() {
         errorText = findViewById(R.id.errorText)
         emojiSelectorLabel = findViewById(R.id.emojiSelectorLabel)
         alphabetSelectorLabel = findViewById(R.id.alphabetSelectorLabel)
+        copyButton = findViewById(R.id.copyButton)
+        pasteButton = findViewById(R.id.pasteButton)
 
         setupModeSwitch()
         setupInputListener()
         setupEmojiSelectors()
+        setupCopyPasteButtons()
         updateUI()
     }
 
@@ -82,6 +90,7 @@ class MainActivity : AppCompatActivity() {
         val button = Button(this)
         button.text = emoji
         button.textSize = 20f
+        button.setBackgroundResource(R.drawable.emoji_button_background)
         
         // Set layout params with margin
         val params = FlexboxLayout.LayoutParams(
@@ -98,6 +107,41 @@ class MainActivity : AppCompatActivity() {
         }
         
         return button
+    }
+
+    private fun setupCopyPasteButtons() {
+        // Copy button
+        copyButton.setOnClickListener {
+            val text = outputText.text.toString()
+            if (text.isNotEmpty()) {
+                val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                val clip = ClipData.newPlainText("Encoded Text", text)
+                clipboard.setPrimaryClip(clip)
+                showToast(getString(R.string.copied_to_clipboard))
+            }
+        }
+
+        // Paste button
+        pasteButton.setOnClickListener {
+            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            val clipData = clipboard.primaryClip
+            
+            if (clipData != null && clipData.itemCount > 0) {
+                val text = clipData.getItemAt(0).text?.toString() ?: ""
+                if (text.isNotEmpty()) {
+                    inputText.setText(text)
+                    showToast(getString(R.string.pasted_from_clipboard))
+                } else {
+                    showToast(getString(R.string.clipboard_empty))
+                }
+            } else {
+                showToast(getString(R.string.clipboard_empty))
+            }
+        }
+    }
+
+    private fun showToast(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
 
     private fun updateEmojiSelection() {
@@ -121,15 +165,15 @@ class MainActivity : AppCompatActivity() {
 
         // Update input hint
         inputText.hint = if (isEncoding) 
-            "Enter text to encode" 
+            getString(R.string.input_hint_encode)
         else 
-            "Paste an emoji to decode"
+            getString(R.string.input_hint_decode)
 
         // Update output hint
         outputText.hint = if (isEncoding) 
-            "Encoded output" 
+            getString(R.string.output_hint_encode)
         else 
-            "Decoded output"
+            getString(R.string.output_hint_decode)
 
         // Enable/disable emoji selectors
         val enabled = isEncoding

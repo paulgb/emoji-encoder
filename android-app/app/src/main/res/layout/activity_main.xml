@@ -16,10 +16,10 @@
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="48dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="8dp"
-            app:cardBackgroundColor="@android:color/white">
+            android:layout_marginTop="32dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="12dp"
+            app:cardBackgroundColor="@color/card_background">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -31,21 +31,22 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Hide a message in an emoji"
-                    android:textSize="24sp"
+                    android:text="@string/title"
+                    android:textSize="26sp"
                     android:textStyle="bold"
-                    android:textColor="@android:color/black"
+                    android:textColor="@color/text_primary"
                     android:gravity="center"
-                    android:layout_marginBottom="16dp" />
+                    android:layout_marginBottom="12dp" />
 
                 <!-- Description -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="This tool allows you to encode a hidden message into an emoji or alphabet letter. You can copy and paste text with a hidden message in it to decode the message."
+                    android:text="@string/description"
                     android:textSize="14sp"
-                    android:textColor="@android:color/darker_gray"
-                    android:layout_marginBottom="16dp" />
+                    android:textColor="@color/text_secondary"
+                    android:gravity="center"
+                    android:layout_marginBottom="24dp" />
 
                 <!-- Mode Toggle -->
                 <LinearLayout
@@ -53,14 +54,17 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center"
-                    android:layout_marginBottom="16dp">
+                    android:layout_marginBottom="24dp"
+                    android:padding="12dp"
+                    android:background="@drawable/rounded_edittext">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Decode"
+                        android:text="@string/decode_label"
                         android:textSize="16sp"
-                        android:layout_marginEnd="8dp" />
+                        android:textColor="@color/text_primary"
+                        android:layout_marginEnd="12dp" />
 
                     <Switch
                         android:id="@+id/modeSwitch"
@@ -71,40 +75,72 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Encode"
+                        android:text="@string/encode_label"
                         android:textSize="16sp"
-                        android:layout_marginStart="8dp" />
+                        android:textColor="@color/text_primary"
+                        android:layout_marginStart="12dp" />
                 </LinearLayout>
 
-                <!-- Input Text -->
-                <EditText
-                    android:id="@+id/inputText"
+                <!-- Input Section -->
+                <TextView
                     android:layout_width="match_parent"
-                    android:layout_height="120dp"
-                    android:hint="Enter text to encode"
-                    android:gravity="top|start"
-                    android:padding="12dp"
-                    android:background="@android:drawable/edit_text"
-                    android:layout_marginBottom="16dp"
-                    android:inputType="textMultiLine" />
+                    android:layout_height="wrap_content"
+                    android:text="@string/input_label"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginBottom="8dp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp">
+
+                    <EditText
+                        android:id="@+id/inputText"
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:hint="@string/input_hint_encode"
+                        android:gravity="top|start"
+                        android:padding="12dp"
+                        android:background="@drawable/rounded_edittext"
+                        android:inputType="textMultiLine"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_secondary" />
+
+                    <Button
+                        android:id="@+id/pasteButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_margin="8dp"
+                        android:text="@string/paste_button"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:background="@drawable/action_button_background"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:elevation="2dp" />
+                </RelativeLayout>
 
                 <!-- Emoji Selector Label -->
                 <TextView
                     android:id="@+id/emojiSelectorLabel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Pick an emoji"
-                    android:textSize="14sp"
+                    android:text="@string/pick_emoji"
+                    android:textSize="16sp"
                     android:textStyle="bold"
-                    android:textColor="@android:color/black"
-                    android:layout_marginBottom="8dp" />
+                    android:textColor="@color/text_primary"
+                    android:layout_marginBottom="12dp" />
 
                 <!-- Emoji Selector -->
                 <com.google.android.flexbox.FlexboxLayout
                     android:id="@+id/emojiContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="20dp"
                     app:flexWrap="wrap"
                     app:justifyContent="flex_start" />
 
@@ -113,33 +149,64 @@
                     android:id="@+id/alphabetSelectorLabel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Or pick a standard alphabet letter"
-                    android:textSize="14sp"
+                    android:text="@string/pick_alphabet"
+                    android:textSize="16sp"
                     android:textStyle="bold"
-                    android:textColor="@android:color/black"
-                    android:layout_marginBottom="8dp" />
+                    android:textColor="@color/text_primary"
+                    android:layout_marginBottom="12dp" />
 
                 <!-- Alphabet Selector -->
                 <com.google.android.flexbox.FlexboxLayout
                     android:id="@+id/alphabetContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="24dp"
                     app:flexWrap="wrap"
                     app:justifyContent="flex_start" />
 
-                <!-- Output Text -->
-                <EditText
-                    android:id="@+id/outputText"
+                <!-- Output Section -->
+                <TextView
                     android:layout_width="match_parent"
-                    android:layout_height="120dp"
-                    android:hint="Encoded output"
-                    android:gravity="top|start"
-                    android:padding="12dp"
-                    android:background="@android:drawable/edit_text"
-                    android:focusable="false"
-                    android:inputType="textMultiLine"
+                    android:layout_height="wrap_content"
+                    android:text="@string/output_label"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
                     android:layout_marginBottom="8dp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp">
+
+                    <EditText
+                        android:id="@+id/outputText"
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:hint="@string/output_hint_encode"
+                        android:gravity="top|start"
+                        android:padding="12dp"
+                        android:background="@drawable/rounded_edittext"
+                        android:focusable="false"
+                        android:inputType="textMultiLine"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_secondary" />
+
+                    <Button
+                        android:id="@+id/copyButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_margin="8dp"
+                        android:text="@string/copy_button"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:background="@drawable/action_button_background"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:elevation="2dp" />
+                </RelativeLayout>
 
                 <!-- Error Text -->
                 <TextView
@@ -148,16 +215,17 @@
                     android:layout_height="wrap_content"
                     android:textColor="@android:color/holo_red_dark"
                     android:gravity="center"
+                    android:textSize="14sp"
                     android:visibility="gone"
-                    android:layout_marginBottom="8dp" />
+                    android:layout_marginBottom="12dp" />
 
                 <!-- GitHub Link -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Source on GitHub"
-                    android:textSize="12sp"
-                    android:textColor="@android:color/holo_blue_dark"
+                    android:text="@string/github_link"
+                    android:textSize="13sp"
+                    android:textColor="@color/primary"
                     android:gravity="center"
                     android:clickable="true"
                     android:focusable="true"
