@@ -1,21 +1,20 @@
 import { Suspense } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Base64EncoderDecoderContent } from "./encoder-decoder-content"
+import { LanguageProvider } from "./i18n"
+import { Header, Footer } from "./page-parts"
 
 export default function EncoderDecoder() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-400 via-pink-500 to-red-500 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle className="text-2xl font-bold text-center">Hide a message in an emoji</CardTitle>
-        </CardHeader>
-        <Suspense fallback={<CardContent>Loading...</CardContent>}>
+    <LanguageProvider>
+      <main className="mx-auto max-w-[880px] px-6 pb-24 pt-16 text-[#f2f2f2]">
+        <Header />
+
+        <Suspense fallback={<div className="mt-16 text-sm text-[#8a8a8a]">Loading...</div>}>
           <Base64EncoderDecoderContent />
         </Suspense>
-        <div className="text-center my-2">
-          <a href="https://github.com/paulgb/emoji-encoder" target="_blank" rel="noopener noreferrer" className="text-sm text-blue-800 hover:text-blue-900">Source on GitHub</a>
-        </div>
-      </Card>
-    </div>
+
+        <Footer />
+      </main>
+    </LanguageProvider>
   )
 }

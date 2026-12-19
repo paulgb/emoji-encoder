@@ -1,0 +1,8 @@
+{
+  "name": "emoji-encoder",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-01-01",
+  "routes": [
+    { "pattern": "emoji-encoder.infinc.net", "custom_domain": true }
+  ]
+}

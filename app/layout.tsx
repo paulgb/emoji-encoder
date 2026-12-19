@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Hide a message in an emoji',
+  title: 'Emoji Encoder',
 }
 
 export default function RootLayout({
